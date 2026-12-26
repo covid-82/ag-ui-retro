@@ -147,6 +147,7 @@ export function RetroProgress({
           <span className="font-mono">{pct}%</span>
         </div>
       )}
+      {/* biome-ignore lint/a11y/useFocusableInteractive: read-only progress indicator */}
       <div
         role="progressbar"
         aria-valuenow={pct}
@@ -187,8 +188,7 @@ export function RetroToast({
   className?: string;
 }) {
   return (
-    <div
-      role="status"
+    <output
       className={cn(
         "fixed bottom-4 right-4 z-[90] inline-flex items-center gap-2.5 rounded-[5px] border-2 border-[#f59e0b] bg-[#0f172a] px-3.5 py-2 text-xs font-bold text-white shadow-xl",
         className,
@@ -205,6 +205,6 @@ export function RetroToast({
           ×
         </button>
       )}
-    </div>
+    </output>
   );
 }

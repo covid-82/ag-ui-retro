@@ -34,6 +34,7 @@ jobs:
           cd packages/retro
           npm pack --pack-destination ../..
       - name: Publish to GitHub Packages (@covid-82/ag-ui-retro)
+        continue-on-error: true
         run: npm publish ./packages/retro
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
