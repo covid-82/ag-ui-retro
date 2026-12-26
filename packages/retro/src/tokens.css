@@ -3,7 +3,6 @@
   --retro-blue-gloss: linear-gradient(180deg, #0ea5e9 0%, #0284c7 46%, #0369a1 52%, #0284c7 100%);
   --retro-blue-border: #0369a1;
   --retro-blue-shadow: #075985;
-  --retro-blue-ink: #0369a1;
   --retro-chrome-border: #bae6fd;
   --retro-ridge-border: #cbd5e1;
   --retro-amber-bg: #fef3c7;
@@ -175,12 +174,8 @@
 }
 
 @keyframes retro-ticker-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .retro-led {
@@ -204,8 +199,35 @@
   outline-offset: 1px;
 }
 
+.retro-progress-stripes {
+  background-image: linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.25) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 18px 18px;
+}
+
+.retro-cursor-trail {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  width: 15px;
+  height: 19px;
+  animation: retro-cursor-fade 0.58s ease-out forwards;
+}
+
+@keyframes retro-cursor-fade {
+  0% { opacity: 0.9; transform: translate(-2px, -2px) scale(1); }
+  100% { opacity: 0; transform: translate(-2px, 12px) scale(0.75); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .retro-ticker-track {
-    animation: none;
-  }
+  .retro-ticker-track { animation: none; }
+  .retro-cursor-trail { display: none; }
 }

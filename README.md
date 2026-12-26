@@ -1,17 +1,18 @@
 # ag-ui-retro
 
-Retro Web 2.0 / Aqua Gloss React UI component library and CSS token system. Part of the [ag-ui](https://github.com/covid-82/ag-ui) family.
+Retro Web 2.0 / Aqua Gloss React UI component library for websites, SaaS dashboards, and mobile apps. Part of the [ag-ui](https://github.com/covid-82/ag-ui) family.
 
 - Showcase & docs: https://retro.adgzmn.biz.id
 - Sibling library (modern/clean): https://github.com/covid-82/ag-ui
-- Package: `@covid-82/ag-ui-retro` (GitHub Packages)
+- Package: `@covid-82/ag-ui-retro` (`v1.0.0`, GitHub Packages)
 - License: MIT
 
-## Why this exists
+## Design principles
 
-Not every interface needs another flat card grid. `ag-ui-retro` packages classic glossy bevel buttons, ridge window frames, cream dashed cards, amber news tickers, and green LED counters with modern keyboard navigation, ARIA semantics, and `prefers-reduced-motion` support.
-
-It uses native system fonts (`Verdana`, `Trebuchet MS`, `Courier New`), so there are zero external font requests.
+- **One cohesive theme:** Aqua Gloss / Web 2.0 (ocean blue dot-grid canvas, double-bordered window shell, glossy metallic bevel buttons, ridge window frames, warm cream dashed cards, amber news ticker, green LED counters). No dark mode or theme switcher bloat.
+- **Zero external font downloads:** Native system stack (`Verdana`, `Trebuchet MS`, `Courier New`).
+- **Built for real apps:** Includes SaaS dashboard components (`RetroStatCard`, `RetroTable`, `RetroPagination`, `RetroBarChart`, `RetroTimeline`, `RetroAvatar`, `RetroFileUpload`, `RetroNumberInput`) and mobile navigation (`RetroBottomNav`, `RetroDrawer`, `RetroAccordion`, `RetroStepper`).
+- **Accessible by default:** Keyboard-navigable tabs, Escape-dismissible dialogs/drawers, `SkipLink`, `VisuallyHidden`, `prefers-reduced-motion`, and automated `vitest-axe` tests.
 
 ## Install
 
@@ -26,15 +27,13 @@ Published on GitHub Packages. Add the `@covid-82` scope registry to `.npmrc`:
 npm install @covid-82/ag-ui-retro
 ```
 
-You can also download the `.tgz` tarball from [GitHub Releases](https://github.com/covid-82/ag-ui-retro/releases).
-
 ## Quick start
 
 ```tsx
 import "@covid-82/ag-ui-retro/tokens.css";
 import {
   AmberBadge,
-  CreamCard,
+  CursorTrailToggle,
   GlossyButton,
   LedCounter,
   RetroBox,
@@ -42,16 +41,17 @@ import {
   TickerBar,
 } from "@covid-82/ag-ui-retro";
 
-export function Example() {
+export function App() {
   return (
-    <RetroShell className="mx-auto max-w-2xl">
-      <TickerBar items={["v1.1.0 live", "Zero external font downloads", "Keyboard accessible"]} />
+    <RetroShell className="mx-auto max-w-[1040px]">
+      <TickerBar items={["v1.0.0 base release", "Zero external fonts", "Keyboard accessible"]} />
       <div className="space-y-4 p-4">
-        <RetroBox title="System Status" right={<AmberBadge>ONLINE</AmberBadge>}>
-          <CreamCard className="flex items-center justify-between gap-4">
-            <LedCounter value={42819} label="Visitors" />
+        <RetroBox title="Dashboard" right={<AmberBadge>ONLINE</AmberBadge>}>
+          <div className="flex flex-wrap items-center gap-3">
+            <LedCounter value={509} label="VISITORS" />
+            <CursorTrailToggle defaultEnabled />
             <GlossyButton variant="primary">Launch</GlossyButton>
-          </CreamCard>
+          </div>
         </RetroBox>
       </div>
     </RetroShell>
@@ -59,43 +59,25 @@ export function Example() {
 }
 ```
 
-## Components in `@covid-82/ag-ui-retro`
+## Component groups
 
-- `RetroShell` — Double-bordered outer window (`4px double #bae6fd`)
-- `RetroBox` — Ridge-framed panel with glossy blue titlebar and window dots
-- `GlossyButton` — 3D bevel button (`default` silver → amber hover, `primary` blue gloss, `danger`)
-- `NavPill` — Glossy pill navigation item with active bevel state
-- `AmberBadge` & `PinBadge` — High-contrast amber/yellow status chips
-- `CreamCard` — Warm `#fffdf0` card with dashed `#c9b458` border
-- `TickerBar` — Amber marquee bar with `NEWS` badge and Pause/Play control
-- `LedCounter` — Dark inset digital counter (`#00ff66` monospace)
-- `RetroDivider` — Classic double-etched horizontal divider
-- `RetroTabs` — Web 2.0 tab bar with arrow-key and Home/End navigation
-- `RetroDialog` — Modal window with glossy titlebar, sibling backdrop, and `Escape` close
-- `RetroAlert` — Notice box with semantic tones (`info`, `success`, `warning`, `danger`)
-- `RetroInput`, `RetroTextarea`, `RetroSelect` — Inset bevel form controls
-- `SkipLink` & `VisuallyHidden` — Built-in accessibility helpers
+- **Chrome:** `RetroShell`, `RetroBox`, `TickerBar`, `LedCounter`, `CursorTrailToggle`, `RetroDivider`
+- **Actions & Badges:** `GlossyButton`, `GlossyIconButton`, `AmberBadge`, `PinBadge`, `RetroChip`
+- **Forms:** `RetroInput`, `RetroTextarea`, `RetroSelect`, `RetroCheckbox`, `RetroRadio`, `RetroSwitch`, `RetroNumberInput`, `RetroFileUpload`
+- **SaaS & Data:** `CreamCard`, `RetroStatCard`, `RetroTable`, `RetroPagination`, `RetroBarChart`, `RetroTimeline`, `RetroAvatar`, `RetroAvatarGroup`, `RetroImage`, `RetroCodeBlock`
+- **Mobile & Navigation:** `NavPill`, `RetroBottomNav`, `RetroBreadcrumb`, `RetroStepper`, `RetroTabs`, `RetroAccordion`
+- **Overlays, Feedback & A11y:** `RetroDialog`, `RetroDrawer`, `RetroAlert`, `RetroToast`, `RetroProgress`, `RetroSpinner`, `SkipLink`, `VisuallyHidden`
 
 ## Local development
 
 ```bash
 npm install
-npm run dev
-```
-
-Checks:
-
-```bash
 npm run lint
 npm run build:ui
 npm run typecheck
 npm test
 npm run build:web
 ```
-
-## Releases
-
-Pushing a version tag (`v*`) runs `.github/workflows/release.yml`, which builds `packages/retro`, runs typecheck and tests, publishes `@covid-82/ag-ui-retro` to GitHub Packages, and attaches the `.tgz` tarball to a GitHub Release.
 
 ## License
 

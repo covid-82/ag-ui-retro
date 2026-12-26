@@ -7,20 +7,32 @@ import {
   LedCounter,
   RetroAlert,
   RetroDialog,
+  RetroNumberInput,
+  RetroProgress,
+  RetroTable,
   RetroTabs,
   SkipLink,
+  TickerBar,
 } from "../src";
 
-describe("@covid-82/ag-ui-retro components", () => {
+describe("@covid-82/ag-ui-retro v1.0.0", () => {
   it("GlossyButton defaults to type=button and passes axe", async () => {
     const { container } = render(<GlossyButton variant="primary">Launch</GlossyButton>);
     expect(screen.getByRole("button", { name: "Launch" })).toHaveAttribute("type", "button");
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("LedCounter pads digits and exposes output label", () => {
+  it("LedCounter pads digits cleanly", () => {
     render(<LedCounter value={42} digits={6} label="Hits" />);
     expect(screen.getByRole("status")).toHaveTextContent("000042");
+  });
+
+  it("TickerBar toggles Pause/Play", () => {
+    render(<TickerBar items={["Hello Web 2.0"]} />);
+    const btn = screen.getByRole("button", { name: "Pause ticker" });
+    fireEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-pressed", "true");
+    expect(btn).toHaveAttribute("aria-label", "Resume ticker");
   });
 
   it("RetroDialog closes on Escape and keeps backdrop sibling", async () => {
@@ -57,7 +69,24 @@ describe("@covid-82/ag-ui-retro components", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("RetroAlert and SkipLink work cleanly", async () => {
+  it("RetroTable, RetroProgress, and RetroNumberInput render cleanly", async () => {
+    const onNum = vi.fn();
+    const { container } = render(
+      <div>
+        <RetroTable
+          columns={[{ key: "name", header: "User" }]}
+          data={[{ id: 1, name: "Alex" }]}
+        />
+        <RetroProgress value={70} label="Upload" />
+        <RetroNumberInput value={2} onChange={onNum} label="Qty" />
+      </div>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Increase value" }));
+    expect(onNum).toHaveBeenCalledWith(3);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("RetroAlert and SkipLink work without uncaught errors", async () => {
     const { container } = render(
       <>
         <SkipLink targetId="main-content" />

@@ -2,206 +2,36 @@
 @source "../../../packages/retro/src";
 @import "@covid-82/ag-ui-retro/tokens.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-/* Semantic CSS variables mapped to Retro Web 2.0 / Aqua Gloss palette */
-:root {
-  --page: #f8fafc;
-  --surface: #ffffff;
-  --surface-subtle: #e0f2fe;
-  --surface-raised: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #cbd5e1;
-  --accent: #0369a1;
-  --accent-strong: #075985;
-  --accent-soft: #e0f2fe;
-  --accent-contrast: #ffffff;
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --warning: #b45309;
-  --danger: #b91c1c;
-  --danger-contrast: #ffffff;
-  --code: #0a0f0d;
-  --shadow: 0 8px 20px rgba(0, 51, 102, 0.14);
-  color-scheme: light;
-}
-
-.dark {
-  --page: #071926;
-  --surface: #0c2335;
-  --surface-subtle: #113048;
-  --surface-raised: #0f293d;
-  --ink: #f0f9ff;
-  --muted: #bae6fd;
-  --line: #1e4b6d;
-  --accent: #38bdf8;
-  --accent-strong: #7dd3fc;
-  --accent-soft: #0c4a6e;
-  --accent-contrast: #062133;
-  --success: #00ff66;
-  --success-soft: #052e16;
-  --warning: #fbbf24;
-  --danger: #fb7185;
-  --danger-contrast: #23040a;
-  --code: #060b09;
-  --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
-}
-
-:root[data-accent="violet"] {
-  --accent: #6d28d9;
-  --accent-strong: #5b21b6;
-  --accent-soft: #ede9fe;
-  --accent-contrast: #ffffff;
-}
-:root[data-accent="emerald"] {
-  --accent: #047857;
-  --accent-strong: #065f46;
-  --accent-soft: #d1fae5;
-  --accent-contrast: #ffffff;
-}
-:root[data-accent="rose"] {
-  --accent: #be123c;
-  --accent-strong: #9f1239;
-  --accent-soft: #ffe4e6;
-  --accent-contrast: #ffffff;
-}
-:root[data-accent="orange"] {
-  --accent: #c2410c;
-  --accent-strong: #9a3412;
-  --accent-soft: #ffedd5;
-  --accent-contrast: #ffffff;
-}
-
-.dark[data-accent="violet"] {
-  --accent: #a78bfa;
-  --accent-strong: #c4b5fd;
-  --accent-soft: #2e1065;
-  --accent-contrast: #120a24;
-}
-.dark[data-accent="emerald"] {
-  --accent: #34d399;
-  --accent-strong: #6ee7b7;
-  --accent-soft: #052e24;
-  --accent-contrast: #031711;
-}
-.dark[data-accent="rose"] {
-  --accent: #fb7185;
-  --accent-strong: #fda4af;
-  --accent-soft: #3b0a19;
-  --accent-contrast: #23040a;
-}
-.dark[data-accent="orange"] {
-  --accent: #fb923c;
-  --accent-strong: #fdba74;
-  --accent-soft: #3b1c08;
-  --accent-contrast: #241003;
-}
-.dark[data-accent="blue"] {
-  --accent: #38bdf8;
-  --accent-strong: #7dd3fc;
-  --accent-soft: #0c4a6e;
-  --accent-contrast: #062133;
-}
-
 * {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  font-family: Verdana, Tahoma, Geneva, sans-serif;
-  background-color: #0369a1;
+  font-family: var(--retro-font-sans);
+  background-color: var(--retro-bg-base);
   background-image:
     radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
     linear-gradient(180deg, #0ea5e9 0%, #0284c7 46%, #0369a1 100%);
   background-size: 20px 20px, 100% 100%;
   background-attachment: fixed;
-  color: var(--ink);
+  color: var(--retro-ink);
   -webkit-font-smoothing: antialiased;
 }
 
-.dark body {
-  background-color: #04131e;
-  background-image:
-    radial-gradient(rgba(125, 211, 252, 0.1) 1px, transparent 1px),
-    linear-gradient(180deg, #082f49 0%, #061d2e 55%, #04131e 100%);
+h1, h2, h3, h4 {
+  font-family: var(--retro-font-display);
 }
 
-h1, h2, h3, h4, .font-display {
-  font-family: "Trebuchet MS", Tahoma, Verdana, sans-serif;
-}
-
-.font-mono {
-  font-family: "Courier New", Courier, monospace;
+code, pre {
+  font-family: var(--retro-font-mono);
 }
 
 button, a, input, textarea, select {
   -webkit-tap-highlight-color: transparent;
-}
-
-button {
-  cursor: pointer;
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--accent-contrast);
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--line);
-  border-radius: 4px;
-}
-
-.dot-grid {
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-.code-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: #475569 transparent;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-}
-
-@keyframes enter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-enter {
-  animation: enter 0.28s ease-out both;
-}
-
-@keyframes toast-in {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.animate-toast {
-  animation: toast-in 0.2s ease-out both;
 }

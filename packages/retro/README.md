@@ -1,6 +1,6 @@
 # @covid-82/ag-ui-retro
 
-Retro Web 2.0 / Aqua Gloss React UI component library. Part of the `ag-ui` family.
+Retro Web 2.0 / Aqua Gloss React UI component library for websites, SaaS dashboards, and mobile apps (`v1.0.0`).
 
 ## Install
 
@@ -13,4 +13,4 @@ Retro Web 2.0 / Aqua Gloss React UI component library. Part of the `ag-ui` famil
 npm install @covid-82/ag-ui-retro
 ```
 
-Docs & live showcase: https://retro.adgzmn.biz.id
+Docs & showcase: https://retro.adgzmn.biz.id
