@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://retro.adgzmn.biz.id/sitemap.xml

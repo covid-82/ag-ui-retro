@@ -1,0 +1,79 @@
+name: Capture README Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright Chromium
+        run: |
+          mkdir -p /tmp/pw && cd /tmp/pw
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund playwright-core > /dev/null
+          npx playwright-core install chromium --with-deps
+
+      - name: Capture screenshots
+        run: |
+          mkdir -p docs/screenshots
+          cat <<'EOF' > /tmp/capture.mjs
+          import { chromium } from "/tmp/pw/node_modules/playwright-core/index.mjs";
+
+          const browser = await chromium.launch();
+          const context = await browser.newContext({
+            viewport: { width: 1280, height: 800 },
+            deviceScaleFactor: 1,
+            reducedMotion: "reduce",
+          });
+          const page = await context.newPage();
+
+          const waitReady = async (url) => {
+            await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+            await page.evaluate(() => document.fonts?.ready);
+            await page.waitForTimeout(600);
+          };
+
+          await waitReady("https://retro.adgzmn.biz.id/");
+          await page.screenshot({ path: "docs/screenshots/home.png", fullPage: false });
+
+          await waitReady("https://retro.adgzmn.biz.id/components/retro-table");
+          await page.screenshot({ path: "docs/screenshots/table.png", fullPage: false });
+
+          await waitReady("https://retro.adgzmn.biz.id/components/stat-card");
+          await page.screenshot({ path: "docs/screenshots/stat-card.png", fullPage: false });
+
+          await browser.close();
+          EOF
+          node /tmp/capture.mjs
+
+      - name: Build preview GIF
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick > /dev/null
+          convert -delay 220 -loop 0 -resize 960x \
+            docs/screenshots/home.png \
+            docs/screenshots/table.png \
+            docs/screenshots/stat-card.png \
+            -layers Optimize docs/screenshots/preview.gif
+          ls -lh docs/screenshots/
+
+      - name: Commit screenshots
+        run: |
+          git config user.name "covid-82"
+          git config user.email "gzmn.ad@gmail.com"
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo "No screenshot changes."
+            exit 0
+          fi
+          git commit -m "docs: update README screenshots [skip ci]"
+          git push

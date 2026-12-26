@@ -1,0 +1,21 @@
+{
+  "name": "ag-ui-retro-monorepo",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm --workspace=@covid-82/ag-ui-retro-web run dev",
+    "build": "npm --workspace=@covid-82/ag-ui-retro run build && npm --workspace=@covid-82/ag-ui-retro-web run build",
+    "build:ui": "npm --workspace=@covid-82/ag-ui-retro run build",
+    "build:web": "npm --workspace=@covid-82/ag-ui-retro-web run build",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "test": "npm --workspaces --if-present run test",
+    "lint": "biome lint packages/retro/src"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,26 @@
+# ag-ui-retro
+
+> Pure Retro Web 2.0 / Aqua Gloss React UI component library (`@covid-82/ag-ui-retro`, v1.0.0) for websites, SaaS dashboards, and mobile apps. Part of the `ag-ui` family (https://github.com/covid-82/ag-ui).
+
+- Showcase & docs: https://retro.adgzmn.biz.id/
+- Repository: https://github.com/covid-82/ag-ui-retro
+- Package: `@covid-82/ag-ui-retro` (GitHub Packages)
+- License: MIT
+
+## Install
+
+```ini
+# .npmrc
+@covid-82:registry=https://npm.pkg.github.com
+```
+
+```bash
+npm install @covid-82/ag-ui-retro
+```
+
+## Highlights
+
+- One cohesive Aqua Gloss theme (no dark mode or theme switcher bloat).
+- Zero external font downloads (Verdana, Trebuchet MS, Courier New).
+- Live Visitor LED counter, running NEWS marquee ticker with Pause/Play, Cursor FX toggle, and lazy aspect-ratio-locked `RetroImage`.
+- Full SaaS dashboard & mobile app primitives (`RetroStatCard`, `RetroTable`, `RetroBarChart`, `RetroTimeline`, `RetroPagination`, `RetroBottomNav`, `RetroDrawer`, `RetroStepper`, `RetroAccordion`, `RetroFileUpload`, `RetroNumberInput`, and more).

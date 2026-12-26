@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="80" y="80" width="1040" height="470" rx="10" fill="#ffffff" stroke="#bae6fd" stroke-width="8"/>
+  <rect x="80" y="80" width="1040" height="64" fill="url(#bg)"/>
+  <text x="116" y="122" font-family="Trebuchet MS, sans-serif" font-size="28" font-weight="700" fill="#ffffff">ag-ui-retro — v1.0.0</text>
+  <rect x="80" y="144" width="1040" height="36" fill="#f59e0b"/>
+  <text x="116" y="170" font-family="Verdana, sans-serif" font-size="18" font-weight="700" fill="#ffffff">RETRO WEB 2.0 / AQUA GLOSS REACT UI  •  AG-UI FAMILY</text>
+  <rect x="120" y="220" width="960" height="220" rx="8" fill="#fffdf0" stroke="#c9b458" stroke-width="3" stroke-dasharray="10 6"/>
+  <text x="160" y="308" font-family="Trebuchet MS, sans-serif" font-size="60" font-weight="800" fill="#0f172a">Retro Web 2.0 UI</text>
+  <text x="160" y="370" font-family="Verdana, sans-serif" font-size="24" fill="#475569">Websites, SaaS dashboards &amp; mobile apps · Zero external fonts.</text>
+  <text x="120" y="505" font-family="Courier New, monospace" font-size="24" font-weight="700" fill="#0369a1">@covid-82/ag-ui-retro  ·  retro.adgzmn.biz.id</text>
+</svg>
