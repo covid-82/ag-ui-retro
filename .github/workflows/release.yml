@@ -26,9 +26,9 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: "@covid-82"
       - run: npm install --no-audit --no-fund
+      - run: npm run build:ui
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build:ui
       - name: Pack tarball
         run: |
           cd packages/retro
