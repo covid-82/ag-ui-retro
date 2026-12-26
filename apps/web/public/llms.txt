@@ -1,0 +1,36 @@
+# ag-ui-retro
+
+> Retro Web 2.0 / Aqua Gloss React UI component library (`@covid-82/ag-ui-retro`), extracted from the design system used on https://cv.adgzmn.biz.id. Part of the `ag-ui` family (https://github.com/covid-82/ag-ui).
+
+- Showcase & docs: https://retro.adgzmn.biz.id/
+- Production site using this UI: https://cv.adgzmn.biz.id/
+- Repository: https://github.com/covid-82/ag-ui-retro
+- Package: `@covid-82/ag-ui-retro` (GitHub Packages)
+- License: MIT
+
+## Install
+
+```ini
+# .npmrc
+@covid-82:registry=https://npm.pkg.github.com
+```
+
+```bash
+npm install @covid-82/ag-ui-retro
+```
+
+## Components
+
+- `RetroShell` — Double-bordered outer application window (`4px double #bae6fd`)
+- `RetroBox` — Ridge-framed panel with glossy blue titlebar
+- `GlossyButton` — 3D bevel button (`default`, `primary`, `danger`)
+- `NavPill` — Glossy pill navigation item
+- `AmberBadge` — High-contrast amber status chip
+- `CreamCard` — Warm `#fffdf0` card with dashed `#c9b458` border
+- `TickerBar` — Smooth CSS marquee ticker (pauses on hover/focus)
+- `LedCounter` — Dark inset green digital hit counter
+- `RetroTabs` — Keyboard-navigable Web 2.0 tab bar
+- `RetroDialog` — Modal window with sibling backdrop & Escape close
+- `RetroAlert` — Semantic notice box (`info`, `success`, `warning`, `danger`)
+- `RetroInput`, `RetroTextarea`, `RetroSelect` — Inset bevel form controls
+- `SkipLink`, `VisuallyHidden` — Accessibility helpers
