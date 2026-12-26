@@ -1,20 +1,21 @@
 @import "tailwindcss";
 @source "../../../packages/retro/src";
+@import "@covid-82/ag-ui-retro/tokens.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Retro Web 2.0 / Aqua Gloss tokens mapped 1:1 from ag-web (cv.adgzmn.biz.id) */
+/* Semantic CSS variables mapped to Retro Web 2.0 / Aqua Gloss palette */
 :root {
-  --page: #eef5fb;
-  --surface: #fffdf0;
+  --page: #f8fafc;
+  --surface: #ffffff;
   --surface-subtle: #e0f2fe;
-  --surface-raised: #f8fafc;
+  --surface-raised: #ffffff;
   --ink: #0f172a;
   --muted: #475569;
-  --line: #94a3b8;
+  --line: #cbd5e1;
   --accent: #0369a1;
   --accent-strong: #075985;
-  --accent-soft: #bae6fd;
+  --accent-soft: #e0f2fe;
   --accent-contrast: #ffffff;
   --success: #15803d;
   --success-soft: #dcfce7;
@@ -22,10 +23,7 @@
   --danger: #b91c1c;
   --danger-contrast: #ffffff;
   --code: #0a0f0d;
-  --shadow: 0 6px 18px rgba(3, 45, 77, 0.16);
-  --blue-gloss: linear-gradient(180deg, #0ea5e9 0%, #0284c7 46%, #0369a1 52%, #0284c7 100%);
-  --amber-ticker: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-  --cream-border: #c9b458;
+  --shadow: 0 8px 20px rgba(0, 51, 102, 0.14);
   color-scheme: light;
 }
 
@@ -35,7 +33,7 @@
   --surface-subtle: #113048;
   --surface-raised: #0f293d;
   --ink: #f0f9ff;
-  --muted: #93c5fd;
+  --muted: #bae6fd;
   --line: #1e4b6d;
   --accent: #38bdf8;
   --accent-strong: #7dd3fc;
@@ -47,7 +45,7 @@
   --danger: #fb7185;
   --danger-contrast: #23040a;
   --code: #060b09;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -119,17 +117,22 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background-color: var(--page);
-  background-image:
-    radial-gradient(rgba(3, 105, 161, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-  color: var(--ink);
   font-family: Verdana, Tahoma, Geneva, sans-serif;
+  background-color: #0369a1;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, #0ea5e9 0%, #0284c7 46%, #0369a1 100%);
+  background-size: 20px 20px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
 
 .dark body {
-  background-image: radial-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+  background-color: #04131e;
+  background-image:
+    radial-gradient(rgba(125, 211, 252, 0.1) 1px, transparent 1px),
+    linear-gradient(180deg, #082f49 0%, #061d2e 55%, #04131e 100%);
 }
 
 h1, h2, h3, h4, .font-display {
@@ -138,34 +141,6 @@ h1, h2, h3, h4, .font-display {
 
 .font-mono {
   font-family: "Courier New", Courier, monospace;
-}
-
-/* Retro gloss header stripe */
-header.sticky {
-  background: var(--blue-gloss) !important;
-  border-bottom: 2px solid #075985 !important;
-  color: #ffffff;
-}
-
-header.sticky button,
-header.sticky a {
-  text-shadow: 0 1px 1px rgba(0, 24, 48, 0.45);
-}
-
-/* Cream dashed retro feel on component cards */
-article.group {
-  border-style: dashed !important;
-  border-width: 1.5px !important;
-  border-color: var(--cream-border) !important;
-  border-radius: 6px !important;
-}
-
-.dark article.group {
-  border-color: var(--line) !important;
-}
-
-article.group:hover {
-  border-color: var(--accent) !important;
 }
 
 button, a, input, textarea, select {

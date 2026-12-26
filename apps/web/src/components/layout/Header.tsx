@@ -17,6 +17,7 @@ import { components } from "../../data/catalog";
 import type { Route } from "../../hooks/useAppRoute";
 import { accentPresets, type Accent } from "../../theme/accents";
 import { cn } from "../../utils/cn";
+import { NavPill, TickerBar } from "@covid-82/ag-ui-retro";
 import { useEscapeKey } from "../../hooks/useEscapeKey";
 import { AccentSwitcher } from "../ui/AccentSwitcher";
 import { Kbd } from "../ui/Surface";
@@ -316,7 +317,7 @@ function AccentMenu({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition hover:text-[var(--ink)]"
+        className="retro-btn flex h-8 w-8 items-center justify-center rounded-[4px] text-[#0f172a]"
         aria-label="Change accent color"
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -387,43 +388,17 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-16 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--page)_88%,transparent)] backdrop-blur-xl">
-        <div className="mx-auto flex h-full max-w-[1440px] items-center gap-6 px-4 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-50">
+        <div className="retro-gloss-bar flex h-14 items-center gap-4 px-4 sm:px-6">
           <Logo onClick={() => go("/")} />
-          <nav
-            className="ml-4 hidden items-center gap-1 md:flex"
-            aria-label="Main navigation"
-          >
-            {navItems.map((item) => {
-              const active = route.page === item.page;
-              return (
-                <button
-                  key={item.page}
-                  type="button"
-                  onClick={() => go(item.path)}
-                  className={cn(
-                    "relative h-16 px-3 text-sm font-bold transition",
-                    active
-                      ? "text-[#fef3c7]"
-                      : "text-white/85 hover:text-white",
-                  )}
-                >
-                  {item.label}
-                  {active && (
-                    <span className="absolute inset-x-3 bottom-0 h-1 rounded-t bg-[#fde047]" />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
           <div className="ml-auto flex items-center gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden h-9 w-56 items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 text-xs text-[var(--muted)] transition hover:border-[var(--muted)] lg:flex xl:w-64"
+              className="retro-btn hidden h-8 w-52 items-center gap-2 rounded-[4px] px-2.5 text-xs font-bold text-[#0f172a] lg:flex"
             >
-              <Search className="h-3.5 w-3.5" />
-              <span>Search components...</span>
+              <Search className="h-3.5 w-3.5 text-[#0f172a]" />
+              <span>Search...</span>
               <span className="ml-auto flex items-center gap-0.5">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
@@ -432,7 +407,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)] lg:hidden"
+              className="retro-btn flex h-8 w-8 items-center justify-center rounded-[4px] text-[#0f172a] lg:hidden"
               aria-label="Search components"
             >
               <Search className="h-4 w-4" />
@@ -441,7 +416,7 @@ export function Header({
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] transition hover:text-[var(--ink)]"
+              className="retro-btn flex h-8 w-8 items-center justify-center rounded-[4px] text-[#0f172a]"
               aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             >
               {dark ? (
@@ -453,7 +428,7 @@ export function Header({
             <button
               type="button"
               onClick={() => setMobileOpen((value) => !value)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--surface)] md:hidden"
+              className="retro-btn flex h-8 w-8 items-center justify-center rounded-[4px] text-[#0f172a] md:hidden"
               aria-label="Open menu"
             >
               {mobileOpen ? (
@@ -464,6 +439,32 @@ export function Header({
             </button>
           </div>
         </div>
+        <TickerBar
+          items={[
+            "AG UI Retro v1.1.0",
+            "61 React & TypeScript UI components",
+            "Zero external font downloads",
+            "Keyboard navigation & WCAG AA contrast",
+          ]}
+        />
+        <nav
+          className="hidden flex-wrap items-center gap-2 border-b-2 border-[#cbd5e1] bg-[#f8fafc] px-4 py-2 dark:border-[var(--line)] dark:bg-[var(--surface-subtle)] md:flex sm:px-6"
+          aria-label="Main navigation"
+        >
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavPill
+                key={item.page}
+                active={route.page === item.page}
+                onClick={() => go(item.path)}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {item.label}
+              </NavPill>
+            );
+          })}
+        </nav>
       </header>
 
       {mobileOpen && (

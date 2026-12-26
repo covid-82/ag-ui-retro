@@ -1,13 +1,17 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
-import { categories, components } from "../data/catalog";
-import { accentPresets } from "../theme/accents";
-import { cn } from "../utils/cn";
-import { Button } from "../components/ui/Button";
 import {
-  ComponentPreview,
-  HeroComposition,
-} from "../components/showcase/ComponentPreview";
+  AmberBadge,
+  CreamCard,
+  LedCounter,
+  NavPill,
+  PinBadge,
+  RetroBox,
+  RetroDivider,
+} from "@covid-82/ag-ui-retro";
+import { ArrowRight, ArrowUpRight, Code2, Layers, Monitor } from "lucide-react";
+import { categories, components } from "../data/catalog";
+import { Button } from "../components/ui/Button";
+import { ComponentPreview } from "../components/showcase/ComponentPreview";
 
 interface ShowcasePageProps {
   navigate: (path: string) => void;
@@ -34,63 +38,81 @@ export function ShowcasePage({ navigate }: ShowcasePageProps) {
   }
 
   return (
-    <main id="main-content">
-      <section className="border-b border-[var(--line)]">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.618fr_1fr] lg:gap-16 lg:px-8 lg:py-20">
-          <div className="animate-enter max-w-2xl">
-            <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[var(--ink)] sm:text-5xl lg:text-[54px]">
-              Retro Web 2.0 UI components.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-[1.618] text-[var(--muted)] sm:text-lg">
-              {components.length} modular React and TypeScript components styled
-              with the Aqua Gloss &amp; cream-card tokens used on{" "}
-              <a
-                href="https://cv.adgzmn.biz.id"
-                target="_blank"
-                rel="noreferrer"
-                className="font-bold text-[var(--accent)] underline"
-              >
-                cv.adgzmn.biz.id
-              </a>
-              .
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button
-                size="md"
-                onClick={() => navigate("/components/button")}
-                trailingIcon={<ArrowRight className="h-4 w-4" />}
-              >
-                Browse components
-              </Button>
-              <Button
-                size="md"
-                variant="outline"
-                onClick={() => navigate("/docs")}
-                icon={<Code2 className="h-4 w-4" />}
-              >
-                Documentation
-              </Button>
-            </div>
-            <p className="mt-8 text-xs text-[var(--muted)]">
-              {components.length} components · {accentPresets.length} accent
-              presets · Light &amp; dark mode · WCAG AA contrast
-            </p>
+    <main id="main-content" className="bg-[#f8fafc] p-4 dark:bg-[var(--page)] sm:p-6">
+      <div className="grid gap-5 lg:grid-cols-[1.618fr_1fr]">
+        <RetroBox
+          title="Welcome to AG UI Retro"
+          icon={<Monitor className="h-3.5 w-3.5" />}
+          right={<AmberBadge>Web 2.0</AmberBadge>}
+          bodyClassName="bg-[#fffdf0] dark:bg-[var(--surface)]"
+        >
+          <h1 className="font-display text-2xl font-extrabold leading-tight text-[#0369a1] dark:text-[#7dd3fc] sm:text-4xl">
+            Glossy Web 2.0 React UI components.
+          </h1>
+          <p className="mt-3 max-w-xl text-xs leading-[1.618] text-[#334155] dark:text-[var(--muted)] sm:text-sm">
+            {components.length} modular React and TypeScript components built with
+            Aqua Gloss bevels, ridge window frames, cream dashed cards, amber
+            tickers, and LED counters. Zero external font downloads.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Button
+              variant="primary"
+              size="md"
+              onClick={() => navigate("/components/button")}
+              trailingIcon={<ArrowRight className="h-3.5 w-3.5" />}
+            >
+              Browse Components
+            </Button>
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => navigate("/docs")}
+              icon={<Code2 className="h-3.5 w-3.5" />}
+            >
+              Documentation
+            </Button>
           </div>
-          <div className="animate-enter">
-            <HeroComposition />
-          </div>
-        </div>
-      </section>
+        </RetroBox>
 
-      <section className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <RetroBox
+          title="Library Telemetry"
+          icon={<Layers className="h-3.5 w-3.5" />}
+          right={<PinBadge label="LIVE" />}
+          bodyClassName="bg-white dark:bg-[var(--surface)]"
+        >
+          <div className="space-y-3">
+            <CreamCard className="flex items-center justify-between dark:bg-[var(--surface-subtle)] dark:border-[var(--line)]">
+              <span className="text-xs font-bold text-[#451a03] dark:text-[var(--ink)]">
+                Total Components
+              </span>
+              <LedCounter value={components.length} digits={4} />
+            </CreamCard>
+            <CreamCard className="flex items-center justify-between dark:bg-[var(--surface-subtle)] dark:border-[var(--line)]">
+              <span className="text-xs font-bold text-[#451a03] dark:text-[var(--ink)]">
+                Categories
+              </span>
+              <LedCounter value={categories.length} digits={2} />
+            </CreamCard>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              <AmberBadge>WCAG AA</AmberBadge>
+              <AmberBadge>MIT</AmberBadge>
+              <AmberBadge>React 18 / 19</AmberBadge>
+              <AmberBadge>0 KB Fonts</AmberBadge>
+            </div>
+          </div>
+        </RetroBox>
+      </div>
+
+      <RetroDivider />
+
+      <section className="space-y-4">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
-              Components
+            <h2 className="font-display text-xl font-bold text-[#0369a1] dark:text-[#7dd3fc] sm:text-2xl">
+              Component Explorer
             </h2>
-            <p className="mt-2 text-sm text-[var(--muted)]">
-              Filter by category or open any card to inspect props, states, and
-              source code.
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Filter by category or open any card to inspect props, states, and copyable code.
             </p>
           </div>
           <Button
@@ -99,81 +121,59 @@ export function ShowcasePage({ navigate }: ShowcasePageProps) {
             onClick={() => navigate("/components/button")}
             trailingIcon={<ArrowRight className="h-3.5 w-3.5" />}
           >
-            View all
+            View All ({components.length})
           </Button>
         </div>
 
-        <div className="no-scrollbar mt-7 flex gap-2 overflow-x-auto pb-2">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {["All", ...categories].map((item) => (
-            <button
-              type="button"
+            <NavPill
               key={item}
+              active={category === item}
               onClick={() => selectCategory(item)}
-              aria-pressed={category === item}
-              className={cn(
-                "h-9 shrink-0 rounded-full border px-4 text-xs font-semibold transition",
-                category === item
-                  ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--surface)]"
-                  : "border-[var(--line)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--muted)] hover:text-[var(--ink)]",
-              )}
             >
               {item}
-            </button>
+            </NavPill>
           ))}
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleComponents.map((item, index) => (
-            <article
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {visibleComponents.map((item) => (
+            <RetroBox
               key={item.id}
-              className="group overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow)]"
+              title={item.name}
+              right={item.status === "Beta" ? <AmberBadge>BETA</AmberBadge> : undefined}
+              bodyClassName="bg-[#fffdf0] p-3 dark:bg-[var(--surface)]"
             >
-              <div className="flex items-center justify-between px-5 pb-3 pt-4">
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-display text-sm font-bold text-[var(--ink)]">
-                      {item.name}
-                    </h3>
-                    {item.status === "Beta" && (
-                      <span className="rounded-md bg-[var(--accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-                        Beta
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 text-[11px] text-[var(--muted)]">
-                    {item.category} · v{item.version}
-                  </p>
-                </div>
-                <button
-                  type="button"
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] text-[#475569] dark:text-[var(--muted)]">
+                  {item.category} · v{item.version}
+                </span>
+                <Button
+                  size="sm"
                   onClick={() => navigate(`/components/${item.id}`)}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--line)] text-[var(--muted)] transition group-hover:border-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-[var(--surface)]"
                   aria-label={`Open ${item.name} component`}
+                  trailingIcon={<ArrowUpRight className="h-3 w-3" />}
                 >
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+                  Open
+                </Button>
               </div>
-              <div
-                className={cn(
-                  "mx-3 mb-3 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--page)] px-4",
-                  index % 3 === 1 && "bg-[var(--surface-subtle)]",
-                )}
-              >
+              <div className="overflow-hidden rounded-[4px] border-[1.5px] border-dashed border-[#c9b458] bg-white px-3 dark:border-[var(--line)] dark:bg-[var(--surface-raised)]">
                 <ComponentPreview id={item.id} />
               </div>
-            </article>
+            </RetroBox>
           ))}
         </div>
 
         {visibleCount < filtered.length && (
-          <div className="mt-9 flex flex-col items-center gap-2.5">
+          <div className="flex flex-col items-center gap-2 pt-4">
             <Button
-              variant="outline"
+              variant="primary"
               onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
             >
-              Show more
+              Show More Components
             </Button>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs font-bold text-[var(--muted)]">
               Showing {visibleComponents.length} of {filtered.length} components
             </p>
           </div>

@@ -11,6 +11,7 @@ export { NavPill, type NavPillProps } from "./components/NavPill";
 export { RetroAlert, type RetroAlertProps, type RetroAlertTone } from "./components/RetroAlert";
 export { RetroBox, type RetroBoxProps } from "./components/RetroBox";
 export { RetroDialog, type RetroDialogProps } from "./components/RetroDialog";
+export { PinBadge, RetroDivider } from "./components/RetroExtras";
 export { RetroInput, RetroSelect, RetroTextarea } from "./components/RetroFields";
 export { RetroShell } from "./components/RetroShell";
 export { RetroTabs, type RetroTabItem, type RetroTabsProps } from "./components/RetroTabs";

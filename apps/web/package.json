@@ -11,7 +11,7 @@
     "test": "node -e \"console.log('ag-ui-retro web smoke check: ok')\""
   },
   "dependencies": {
-    "@covid-82/ag-ui-retro": "1.0.0",
+    "@covid-82/ag-ui-retro": "1.1.0",
     "clsx": "2.1.1",
     "lucide-react": "^1.96.0",
     "react": "19.2.6",
