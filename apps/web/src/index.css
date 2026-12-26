@@ -1,2 +1,232 @@
 @import "tailwindcss";
-@import "@covid-82/ag-ui-retro/tokens.css";
+@source "../../../packages/retro/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Retro Web 2.0 / Aqua Gloss tokens mapped 1:1 from ag-web (cv.adgzmn.biz.id) */
+:root {
+  --page: #eef5fb;
+  --surface: #fffdf0;
+  --surface-subtle: #e0f2fe;
+  --surface-raised: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #94a3b8;
+  --accent: #0369a1;
+  --accent-strong: #075985;
+  --accent-soft: #bae6fd;
+  --accent-contrast: #ffffff;
+  --success: #15803d;
+  --success-soft: #dcfce7;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --danger-contrast: #ffffff;
+  --code: #0a0f0d;
+  --shadow: 0 6px 18px rgba(3, 45, 77, 0.16);
+  --blue-gloss: linear-gradient(180deg, #0ea5e9 0%, #0284c7 46%, #0369a1 52%, #0284c7 100%);
+  --amber-ticker: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+  --cream-border: #c9b458;
+  color-scheme: light;
+}
+
+.dark {
+  --page: #071926;
+  --surface: #0c2335;
+  --surface-subtle: #113048;
+  --surface-raised: #0f293d;
+  --ink: #f0f9ff;
+  --muted: #93c5fd;
+  --line: #1e4b6d;
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --accent-soft: #0c4a6e;
+  --accent-contrast: #062133;
+  --success: #00ff66;
+  --success-soft: #052e16;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --danger-contrast: #23040a;
+  --code: #060b09;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+:root[data-accent="violet"] {
+  --accent: #6d28d9;
+  --accent-strong: #5b21b6;
+  --accent-soft: #ede9fe;
+  --accent-contrast: #ffffff;
+}
+:root[data-accent="emerald"] {
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --accent-soft: #d1fae5;
+  --accent-contrast: #ffffff;
+}
+:root[data-accent="rose"] {
+  --accent: #be123c;
+  --accent-strong: #9f1239;
+  --accent-soft: #ffe4e6;
+  --accent-contrast: #ffffff;
+}
+:root[data-accent="orange"] {
+  --accent: #c2410c;
+  --accent-strong: #9a3412;
+  --accent-soft: #ffedd5;
+  --accent-contrast: #ffffff;
+}
+
+.dark[data-accent="violet"] {
+  --accent: #a78bfa;
+  --accent-strong: #c4b5fd;
+  --accent-soft: #2e1065;
+  --accent-contrast: #120a24;
+}
+.dark[data-accent="emerald"] {
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --accent-soft: #052e24;
+  --accent-contrast: #031711;
+}
+.dark[data-accent="rose"] {
+  --accent: #fb7185;
+  --accent-strong: #fda4af;
+  --accent-soft: #3b0a19;
+  --accent-contrast: #23040a;
+}
+.dark[data-accent="orange"] {
+  --accent: #fb923c;
+  --accent-strong: #fdba74;
+  --accent-soft: #3b1c08;
+  --accent-contrast: #241003;
+}
+.dark[data-accent="blue"] {
+  --accent: #38bdf8;
+  --accent-strong: #7dd3fc;
+  --accent-soft: #0c4a6e;
+  --accent-contrast: #062133;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--page);
+  background-image:
+    radial-gradient(rgba(3, 105, 161, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  font-family: Verdana, Tahoma, Geneva, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+}
+
+.font-mono {
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* Retro gloss header stripe */
+header.sticky {
+  background: var(--blue-gloss) !important;
+  border-bottom: 2px solid #075985 !important;
+  color: #ffffff;
+}
+
+header.sticky button,
+header.sticky a {
+  text-shadow: 0 1px 1px rgba(0, 24, 48, 0.45);
+}
+
+/* Cream dashed retro feel on component cards */
+article.group {
+  border-style: dashed !important;
+  border-width: 1.5px !important;
+  border-color: var(--cream-border) !important;
+  border-radius: 6px !important;
+}
+
+.dark article.group {
+  border-color: var(--line) !important;
+}
+
+article.group:hover {
+  border-color: var(--accent) !important;
+}
+
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.code-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-enter {
+  animation: enter 0.28s ease-out both;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-toast {
+  animation: toast-in 0.2s ease-out both;
+}

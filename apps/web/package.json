@@ -12,8 +12,11 @@
   },
   "dependencies": {
     "@covid-82/ag-ui-retro": "1.0.0",
+    "clsx": "2.1.1",
+    "lucide-react": "^1.96.0",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.1.17",
