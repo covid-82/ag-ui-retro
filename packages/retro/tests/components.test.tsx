@@ -7,10 +7,19 @@ import {
   LedCounter,
   RetroAlert,
   RetroDialog,
+  RetroDropdownMenu,
+  RetroEmptyState,
+  RetroFooter,
+  RetroHeader,
+  RetroHero,
   RetroNumberInput,
   RetroProgress,
+  RetroSearchInput,
+  RetroSidebar,
+  RetroSkeleton,
   RetroTable,
   RetroTabs,
+  RetroTooltip,
   SkipLink,
   TickerBar,
 } from "../src";
@@ -99,6 +108,57 @@ describe("@covid-82/ag-ui-retro v1.0.0", () => {
     );
     fireEvent.click(screen.getByRole("link", { name: "Skip to main content" }));
     expect(document.getElementById("main-content")).toHaveFocus();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("RetroHeader, RetroHero, RetroFooter, and RetroSidebar pass axe", async () => {
+    const { container } = render(
+      <div>
+        <RetroHeader
+          brand={<span>App</span>}
+          items={[{ label: "Home", active: true }, { label: "Docs" }]}
+          actions={<GlossyButton size="sm">Login</GlossyButton>}
+        />
+        <RetroHero
+          badge={<AmberBadge>NEW</AmberBadge>}
+          title="Hello Retro"
+          description="Web 2.0 components for React."
+          actions={<GlossyButton variant="primary">Start</GlossyButton>}
+        />
+        <RetroSidebar
+          header="Menu"
+          groups={[{ label: "Main", items: [{ label: "Overview", active: true }] }]}
+        />
+        <RetroFooter
+          brand="App"
+          columns={[{ heading: "Links", links: [{ label: "Docs", href: "#docs" }] }]}
+          copyright="© 2026"
+        />
+      </div>,
+    );
+    expect(screen.getByRole("heading", { name: "Hello Retro" })).toBeVisible();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("RetroSearchInput, RetroEmptyState, RetroSkeleton, RetroDropdownMenu, and RetroTooltip work", async () => {
+    const onSearch = vi.fn();
+    const onSelect = vi.fn();
+    const { container } = render(
+      <div>
+        <RetroSearchInput value="abc" onChange={onSearch} />
+        <RetroSkeleton />
+        <RetroEmptyState title="Empty" description="No rows." />
+        <RetroDropdownMenu label="Menu" items={[{ label: "Edit", onSelect }]} />
+        <RetroTooltip content="Info">
+          <GlossyButton size="sm">Hover</GlossyButton>
+        </RetroTooltip>
+      </div>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(onSearch).toHaveBeenCalledWith("");
+    fireEvent.click(screen.getByRole("button", { name: /Menu/i }));
+    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+    expect(onSelect).toHaveBeenCalledTimes(1);
     expect(await axe(container)).toHaveNoViolations();
   });
 });

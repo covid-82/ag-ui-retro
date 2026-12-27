@@ -21,15 +21,23 @@ import {
   RetroDialog,
   RetroDivider,
   RetroDrawer,
+  RetroDropdownMenu,
+  RetroEmptyState,
   RetroFileUpload,
+  RetroFooter,
+  RetroHeader,
+  RetroHero,
   RetroImage,
   RetroInput,
   RetroNumberInput,
   RetroPagination,
   RetroProgress,
   RetroRadio,
+  RetroSearchInput,
   RetroSelect,
   RetroShell,
+  RetroSidebar,
+  RetroSkeleton,
   RetroSpinner,
   RetroStatCard,
   RetroStepper,
@@ -39,6 +47,7 @@ import {
   RetroTextarea,
   RetroTimeline,
   RetroToast,
+  RetroTooltip,
   TickerBar,
 } from "@covid-82/ag-ui-retro";
 
@@ -54,6 +63,7 @@ export function LivePreview({ id }: { id: string }) {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [toast, setToast] = useState(false);
+  const [searchQ, setSearchQ] = useState("");
   const [chips, setChips] = useState(["React", "Aqua Gloss", "WCAG"]);
 
   switch (id) {
@@ -314,6 +324,105 @@ export function LivePreview({ id }: { id: string }) {
             <p className="text-xs text-[#334155]">Slide panel for filters or mobile details.</p>
           </RetroDrawer>
           {toast && <RetroToast message="Saved successfully!" onClose={() => setToast(false)} />}
+        </div>
+      );
+    case "retro-header":
+      return (
+        <div className="w-full overflow-hidden rounded-[6px] border border-[#94a3b8]">
+          <RetroHeader
+            brand={<span className="text-sm font-extrabold">RetroApp</span>}
+            items={[
+              { label: "Home", active: true },
+              { label: "Components" },
+              { label: "Docs" },
+            ]}
+            actions={
+              <GlossyButton size="sm" variant="primary">
+                Launch
+              </GlossyButton>
+            }
+          />
+        </div>
+      );
+    case "retro-hero":
+      return (
+        <RetroHero
+          className="w-full"
+          badge={<AmberBadge>v1.1.0</AmberBadge>}
+          title="Aqua Gloss UI for React apps"
+          description="One cohesive retro theme with native system fonts and keyboard accessibility."
+          actions={
+            <>
+              <GlossyButton size="sm" variant="primary">
+                Get Started
+              </GlossyButton>
+              <GlossyButton size="sm">View Docs</GlossyButton>
+            </>
+          }
+          media={
+            <div className="flex flex-col items-center gap-2 py-4">
+              <LedCounter value={1024} digits={5} label="USERS" />
+              <span className="text-[11px] font-bold text-[#475569]">Live preview slot</span>
+            </div>
+          }
+        />
+      );
+    case "retro-footer":
+      return (
+        <div className="w-full overflow-hidden rounded-[6px] border border-[#94a3b8]">
+          <RetroFooter
+            brand="ag-ui-retro"
+            description="Retro Web 2.0 React UI kit."
+            columns={[
+              { heading: "Product", links: [{ label: "Components", href: "#catalog" }, { label: "Docs", href: "#docs" }] },
+              { heading: "Links", links: [{ label: "GitHub", href: "https://github.com/covid-82/ag-ui-retro", external: true }] },
+            ]}
+            copyright="© 2026 ag-ui-retro"
+            right={<AmberBadge>ONLINE</AmberBadge>}
+          />
+        </div>
+      );
+    case "retro-sidebar":
+      return (
+        <RetroSidebar
+          header="SaaS Admin"
+          groups={[
+            { label: "Menu", items: [{ label: "Overview", active: true }, { label: "Orders" }, { label: "Reports" }] },
+            { label: "Account", items: [{ label: "Settings" }, { label: "Billing" }] },
+          ]}
+        />
+      );
+    case "empty-skeleton-search":
+      return (
+        <div className="w-full max-w-sm space-y-3">
+          <RetroSearchInput value={searchQ} onChange={setSearchQ} placeholder="Search projects..." />
+          <div className="space-y-1.5">
+            <RetroSkeleton className="h-4 w-3/4" />
+            <RetroSkeleton className="h-4 w-1/2" />
+          </div>
+          <RetroEmptyState
+            title="No matching rows"
+            description={searchQ ? `Nothing matched "${searchQ}".` : "Adjust your filter or add a new item."}
+            action={<GlossyButton size="sm" onClick={() => setSearchQ("")}>Reset</GlossyButton>}
+          />
+        </div>
+      );
+    case "dropdown-tooltip":
+      return (
+        <div className="flex flex-wrap items-center gap-3">
+          <RetroDropdownMenu
+            label="Actions"
+            items={[
+              { label: "Edit row", onSelect: () => {} },
+              { label: "Duplicate", onSelect: () => {} },
+              { label: "Delete", danger: true, onSelect: () => {} },
+            ]}
+          />
+          <RetroTooltip content="Keyboard shortcut: Ctrl+S">
+            <GlossyButton size="sm" variant="primary">
+              Hover me
+            </GlossyButton>
+          </RetroTooltip>
         </div>
       );
     default:

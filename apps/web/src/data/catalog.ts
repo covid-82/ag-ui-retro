@@ -1,4 +1,5 @@
 export type RetroCategory =
+  | "Blocks"
   | "Chrome"
   | "Actions"
   | "Forms"
@@ -25,6 +26,7 @@ export interface RetroCatalogItem {
 }
 
 export const categories: RetroCategory[] = [
+  "Blocks",
   "Chrome",
   "Actions",
   "Forms",
@@ -374,6 +376,87 @@ export const catalog: RetroCatalogItem[] = [
       ["open / onClose", "boolean / () => void", "—", "Controls RetroDialog and RetroDrawer visibility."],
       ["tone", '"info" | "success" | "warning" | "danger"', '"info"', "Semantic color for RetroAlert."],
       ["value / max", "number", "0 / 100", "Completion values for RetroProgress."],
+    ]),
+  },
+  {
+    id: "retro-header",
+    name: "RetroHeader",
+    category: "Blocks",
+    summary: "Glossy top header with brand slot, pill navigation bar, actions, and responsive mobile menu.",
+    exports: "RetroHeader",
+    code: `import { GlossyButton, RetroHeader } from "@covid-82/ag-ui-retro";\n\n<RetroHeader\n  brand={<span className="font-extrabold">MyApp</span>}\n  items={[{ label: "Home", active: true }, { label: "Docs" }]}\n  actions={<GlossyButton size="sm" variant="primary">Sign In</GlossyButton>}\n/>`,
+    props: p([
+      ["brand", "ReactNode", "—", "Logo or site name shown on the left."],
+      ["items", "RetroNavItem[]", "[]", "Primary navigation links or buttons."],
+      ["actions", "ReactNode", "—", "Optional action buttons on the right."],
+    ]),
+  },
+  {
+    id: "retro-hero",
+    name: "RetroHero",
+    category: "Blocks",
+    summary: "Aqua Gloss landing hero with Golden Ratio split for headline, copy, CTAs, and preview media.",
+    exports: "RetroHero",
+    code: `import { AmberBadge, GlossyButton, RetroHero } from "@covid-82/ag-ui-retro";\n\n<RetroHero\n  badge={<AmberBadge>v1.1.0</AmberBadge>}\n  title="Classic Web 2.0 UI for React"\n  description="Zero external fonts, keyboard friendly."\n  actions={<GlossyButton variant="primary">Get Started</GlossyButton>}\n/>`,
+    props: p([
+      ["badge", "ReactNode", "—", "Optional eyebrow or version badge."],
+      ["title", "ReactNode", "—", "Primary H1 headline."],
+      ["description", "ReactNode", "—", "Supporting lead text."],
+      ["actions", "ReactNode", "—", "Primary and secondary CTA buttons."],
+      ["media", "ReactNode", "—", "Optional screenshot or preview panel."],
+    ]),
+  },
+  {
+    id: "retro-footer",
+    name: "RetroFooter",
+    category: "Blocks",
+    summary: "Multi-column footer with brand summary, link groups, copyright bar, and optional status slot.",
+    exports: "RetroFooter",
+    code: `import { AmberBadge, RetroFooter } from "@covid-82/ag-ui-retro";\n\n<RetroFooter\n  brand="AG UI Retro"\n  columns={[{ heading: "Links", links: [{ label: "Docs", href: "#docs" }] }]}\n  copyright="© 2026 AG UI Retro"\n  right={<AmberBadge>ONLINE</AmberBadge>}\n/>`,
+    props: p([
+      ["brand", "ReactNode", "—", "Brand heading in the intro column."],
+      ["columns", "RetroFooterColumn[]", "[]", "Grouped navigation link columns."],
+      ["copyright", "ReactNode", "—", "Bottom bar copyright notice."],
+      ["right", "ReactNode", "—", "Optional right-aligned status badge."],
+    ]),
+  },
+  {
+    id: "retro-sidebar",
+    name: "RetroSidebar",
+    category: "Blocks",
+    summary: "Grouped desktop sidebar drawer for SaaS admin panels with active states and optional footer.",
+    exports: "RetroSidebar",
+    code: `import { RetroSidebar } from "@covid-82/ag-ui-retro";\n\n<RetroSidebar\n  header="Admin Panel"\n  groups={[{ label: "Menu", items: [{ label: "Overview", active: true }] }]}\n/>`,
+    props: p([
+      ["header", "ReactNode", "—", "Top glossy bar header content."],
+      ["groups", "RetroSidebarGroup[]", "—", "Labeled groups of navigation items."],
+      ["footer", "ReactNode", "—", "Optional bottom profile or action slot."],
+    ]),
+  },
+  {
+    id: "empty-skeleton-search",
+    name: "EmptyState, Skeleton & Search",
+    category: "SaaS & Data",
+    summary: "Dashed empty state panel, pulsing loading skeleton, and search input with clear button.",
+    exports: "RetroEmptyState, RetroSkeleton, RetroSearchInput",
+    code: `import { RetroEmptyState, RetroSearchInput, RetroSkeleton } from "@covid-82/ag-ui-retro";\n\n<RetroSearchInput value={q} onChange={setQ} />\n<RetroSkeleton className="h-5" />\n<RetroEmptyState title="No items" description="Try another filter." />`,
+    props: p([
+      ["title / description", "string", "—", "Copy shown inside RetroEmptyState."],
+      ["value / onChange", "string / (v: string) => void", "—", "Controlled value for RetroSearchInput."],
+      ["label", "string", '"Loading"', "Accessible status label for RetroSkeleton."],
+    ]),
+  },
+  {
+    id: "dropdown-tooltip",
+    name: "DropdownMenu & Tooltip",
+    category: "Overlays & Feedback",
+    summary: "Escape-dismissible action menu for toolbars/tables and accessible hover/focus tooltip.",
+    exports: "RetroDropdownMenu, RetroTooltip",
+    code: `import { GlossyButton, RetroDropdownMenu, RetroTooltip } from "@covid-82/ag-ui-retro";\n\n<RetroDropdownMenu label="Actions" items={[{ label: "Edit", onSelect: () => {} }]} />\n<RetroTooltip content="Save draft"><GlossyButton size="sm">Save</GlossyButton></RetroTooltip>`,
+    props: p([
+      ["items", "RetroDropdownItem[]", "—", "Menu actions with optional danger tone."],
+      ["align", '"left" | "right"', '"right"', "Dropdown alignment relative to trigger."],
+      ["content", "string", "—", "Tooltip text displayed on hover or focus."],
     ]),
   },
 ];
