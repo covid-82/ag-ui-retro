@@ -11,6 +11,7 @@ import {
   RetroAlert,
   RetroAvatar,
   RetroAvatarGroup,
+  RetroBadge88x31,
   RetroBarChart,
   RetroBottomNav,
   RetroBox,
@@ -369,17 +370,37 @@ export function LivePreview({ id }: { id: string }) {
       );
     case "retro-footer":
       return (
-        <div className="w-full overflow-hidden rounded-[6px] border border-[#94a3b8]">
-          <RetroFooter
-            brand="ag-ui-retro"
-            description="Retro Web 2.0 React UI kit."
-            columns={[
-              { heading: "Product", links: [{ label: "Components", href: "#catalog" }, { label: "Docs", href: "#docs" }] },
-              { heading: "Links", links: [{ label: "GitHub", href: "https://github.com/covid-82/ag-ui-retro", external: true }] },
-            ]}
-            copyright="© 2026 ag-ui-retro"
-            right={<AmberBadge>ONLINE</AmberBadge>}
-          />
+        <div className="w-full space-y-3">
+          <div className="overflow-hidden rounded-[6px] border border-[#94a3b8]">
+            <RetroFooter
+              brand="ag-ui-retro"
+              description="Retro Web 2.0 React UI kit."
+              columns={[
+                { heading: "Product", links: [{ label: "Components", href: "#catalog" }, { label: "Docs", href: "#docs" }] },
+                { heading: "Links", links: [{ label: "GitHub", href: "https://github.com/covid-82/ag-ui-retro", external: true }] },
+              ]}
+              copyright="© 2026 ag-ui-retro"
+              right={<AmberBadge>ONLINE</AmberBadge>}
+            />
+          </div>
+          <div className="overflow-hidden rounded-[6px] border border-[#94a3b8]">
+            <RetroFooter
+              variant="dark"
+              copyright={
+                <>
+                  © 2026 <strong className="text-white">Adi Gusman</strong>. Made with love &amp; clean code
+                </>
+              }
+              badges={
+                <>
+                  <RetroBadge88x31 prefix="W3C" topText="VALID" bottomText="HTML5" prefixBg="#e34f26" bg="#1e293b" bottomColor="#fbbf24" />
+                  <RetroBadge88x31 prefix="CSS" topText="TAILWIND" bottomText="v4" prefixBg="#0284c7" bg="#0f172a" topColor="#7dd3fc" bottomColor="#f8fafc" />
+                  <RetroBadge88x31 prefix="OK" topText="MODERN" bottomText="BROWSER" prefixBg="#16a34a" bg="#14532d" topColor="#dcfce7" bottomColor="#ffffff" />
+                </>
+              }
+              tagline="Optimized for modern browsers • Fully responsive"
+            />
+          </div>
         </div>
       );
     case "retro-sidebar":

@@ -1,6 +1,8 @@
 export { AmberBadge } from "./components/AmberBadge";
 export { CreamCard } from "./components/CreamCard";
 export {
+  RetroBadge88x31,
+  type RetroBadge88x31Props,
   RetroDropdownMenu,
   type RetroDropdownItem,
   RetroEmptyState,

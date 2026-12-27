@@ -67,12 +67,13 @@ export function App() {
 
 ## Component groups
 
+- **Blocks:** `RetroHeader`, `RetroHero`, `RetroFooter` (`classic` & `dark` variants), `RetroBadge88x31`, `RetroSidebar`
 - **Chrome:** `RetroShell`, `RetroBox`, `TickerBar`, `LedCounter`, `CursorTrailToggle`, `RetroDivider`
 - **Actions & Badges:** `GlossyButton`, `GlossyIconButton`, `AmberBadge`, `PinBadge`, `RetroChip`
-- **Forms:** `RetroInput`, `RetroTextarea`, `RetroSelect`, `RetroCheckbox`, `RetroRadio`, `RetroSwitch`, `RetroNumberInput`, `RetroFileUpload`
-- **SaaS & Data:** `CreamCard`, `RetroStatCard`, `RetroTable`, `RetroPagination`, `RetroBarChart`, `RetroTimeline`, `RetroAvatar`, `RetroAvatarGroup`, `RetroImage`, `RetroCodeBlock`
+- **Forms:** `RetroInput`, `RetroTextarea`, `RetroSelect`, `RetroCheckbox`, `RetroRadio`, `RetroSwitch`, `RetroNumberInput`, `RetroFileUpload`, `RetroSearchInput`
+- **SaaS & Data:** `CreamCard`, `RetroStatCard`, `RetroTable`, `RetroPagination`, `RetroBarChart`, `RetroTimeline`, `RetroAvatar`, `RetroAvatarGroup`, `RetroImage`, `RetroCodeBlock`, `RetroEmptyState`, `RetroSkeleton`
 - **Mobile & Navigation:** `NavPill`, `RetroBottomNav`, `RetroBreadcrumb`, `RetroStepper`, `RetroTabs`, `RetroAccordion`
-- **Overlays, Feedback & A11y:** `RetroDialog`, `RetroDrawer`, `RetroAlert`, `RetroToast`, `RetroProgress`, `RetroSpinner`, `SkipLink`, `VisuallyHidden`
+- **Overlays, Feedback & A11y:** `RetroDialog`, `RetroDrawer`, `RetroDropdownMenu`, `RetroTooltip`, `RetroAlert`, `RetroToast`, `RetroProgress`, `RetroSpinner`, `SkipLink`, `VisuallyHidden`
 
 ## Local development
 

@@ -167,23 +167,95 @@ export interface RetroFooterColumn {
   links: { label: string; href: string; external?: boolean }[];
 }
 
+export interface RetroBadge88x31Props {
+  prefix: string;
+  topText: string;
+  bottomText: string;
+  prefixBg?: string;
+  bg?: string;
+  topColor?: string;
+  bottomColor?: string;
+  ariaLabel?: string;
+  className?: string;
+}
+
+export function RetroBadge88x31({
+  prefix,
+  topText,
+  bottomText,
+  prefixBg = "#e34f26",
+  bg = "#1e293b",
+  topColor = "#f8fafc",
+  bottomColor = "#fbbf24",
+  ariaLabel,
+  className,
+}: RetroBadge88x31Props) {
+  return (
+    <svg
+      width="88"
+      height="31"
+      viewBox="0 0 88 31"
+      role="img"
+      aria-label={ariaLabel ?? `${prefix} ${topText} ${bottomText}`}
+      className={cn("inline-block shrink-0", className)}
+    >
+      <rect width="88" height="31" fill={bg} stroke="#94a3b8" strokeWidth="2" />
+      <rect x="2" y="2" width="30" height="27" fill={prefixBg} />
+      <text x="17" y="20" textAnchor="middle" fill="#ffffff" fontFamily="monospace" fontSize="10" fontWeight="bold">
+        {prefix}
+      </text>
+      <text x="59" y="14" textAnchor="middle" fill={topColor} fontFamily="monospace" fontSize="8" fontWeight="bold">
+        {topText}
+      </text>
+      <text x="59" y="24" textAnchor="middle" fill={bottomColor} fontFamily="monospace" fontSize="8" fontWeight="bold">
+        {bottomText}
+      </text>
+    </svg>
+  );
+}
+
 export interface RetroFooterProps {
+  variant?: "classic" | "dark";
   brand?: ReactNode;
   description?: ReactNode;
   columns?: RetroFooterColumn[];
+  badges?: ReactNode;
+  tagline?: ReactNode;
   copyright: ReactNode;
   right?: ReactNode;
   className?: string;
 }
 
 export function RetroFooter({
+  variant = "classic",
   brand,
   description,
   columns = [],
+  badges,
+  tagline,
   copyright,
   right,
   className,
 }: RetroFooterProps) {
+  if (variant === "dark") {
+    return (
+      <footer
+        className={cn(
+          "space-y-3 border-t-4 border-double border-slate-400 bg-[#1e293b] px-4 py-6 text-center text-slate-100",
+          className,
+        )}
+      >
+        <p className="text-xs sm:text-sm">{copyright}</p>
+        {badges && (
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded border border-slate-500 bg-slate-900/80 px-3 py-2">
+            {badges}
+          </div>
+        )}
+        {tagline && <div className="text-xs text-slate-100">{tagline}</div>}
+      </footer>
+    );
+  }
+
   return (
     <footer className={cn("border-t-2 border-[#075985] bg-[#e2e8f0] text-[#1e293b]", className)}>
       {(brand || description || columns.length > 0) && (
